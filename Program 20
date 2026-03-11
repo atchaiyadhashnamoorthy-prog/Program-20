@@ -1,0 +1,18 @@
+from collections import Counter
+
+class Solution:
+    def isSubset(self, a, b):
+        # Step 1: Count the frequency of each element in the main array a
+        count_a = Counter(a)
+        
+        # Step 2: Iterate through the potential subset b
+        for element in b:
+            # If the element is missing or we've run out of its occurrences
+            if count_a[element] > 0:
+                count_a[element] -= 1
+            else:
+                # element in b is not available in a
+                return False
+                
+        # If we successfully check all elements in b
+        return True
